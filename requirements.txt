@@ -1,0 +1,7 @@
+python-dotenv
+streamlit>=1.28.0
+pandas
+reportlab
+groq
+openpyxl
+python-dateutil
