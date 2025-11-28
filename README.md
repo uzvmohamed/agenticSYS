@@ -1,10 +1,12 @@
-# Groq API Interface
+# Agent Interface with Groq API
 
-A simple interface for interacting with Groq API with export capabilities (PDF, Excel, JSON, Text).
+A smart interface for interacting with Groq API featuring intelligent task management, export capabilities (PDF, Excel, JSON, Text), and natural language task recognition.
 
 ## Features
 
-- 💬 **Chat Interface**: Send messages to Groq API and get responses
+- 💬 **Chat Interface**: Send messages to Agent (Groq API) and get responses
+- 🤖 **Smart Task Recognition**: Automatically detects and extracts tasks, schedules, and events from natural language
+- 📋 **Task Manager**: Editable table to manage tasks with dates, times, and status
 - 📊 **Data Input**: Optionally provide structured data (JSON, CSV) with your prompts
 - 📄 **PDF Export**: Export responses as PDF documents
 - 📊 **Excel Export**: Export responses as Excel spreadsheets with structured data
@@ -43,9 +45,24 @@ python -m streamlit run app.py
 
 1. Enter your message/prompt in the chat input
 2. Optionally provide structured data (JSON, CSV, etc.)
-3. Click "Send to Groq" to get AI response
+3. Click "Send to Agent" to get AI response
 4. View the response in the response area
-5. Export the response in your preferred format (PDF, Excel, JSON, or Text)
+5. If your prompt contains tasks/schedules, they'll be automatically added to the Task Manager
+6. Export the response in your preferred format (PDF, Excel, JSON, or Text)
+7. Manage tasks in the Task Manager tab - edit, update status, and view by datetime
+
+### Task Manager
+
+The Task Manager intelligently recognizes tasks and schedules from natural language:
+- **Smart Detection**: Uses AI to understand if your prompt contains tasks/schedules
+- **Automatic Extraction**: Parses dates, times, and descriptions from your messages
+- **Editable Table**: View and edit tasks with datetime ordering
+- **Status Tracking**: Mark tasks as pending, in-progress, or completed
+
+Example prompts that trigger task extraction:
+- "I will watch the next three matches for Egypt football team"
+- "Remind me to study tomorrow at 6pm"
+- "I have a meeting next Monday at 2pm"
 
 ## Export Formats
 
@@ -82,7 +99,10 @@ Change the model in your `.env` file.
 ```
 ├── app.py              # Main Streamlit application
 ├── groq_interface.py   # Groq API communication
+├── task_manager.py     # Task storage and management
+├── task_parser.py      # Natural language task parsing
 ├── config.py           # Configuration
+├── tasks.json          # Task storage (auto-generated)
 └── requirements.txt
 ```
 
