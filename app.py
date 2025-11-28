@@ -89,7 +89,8 @@ with st.sidebar:
     # API Key status
     if GROQ_API_KEY and GROQ_API_KEY != "GROQ_API_KEY" and len(GROQ_API_KEY) > 10:
         st.success("✅ Agent API Configured")
-        st.caption(f"Key: {GROQ_API_KEY[:10]}...{GROQ_API_KEY[-4:]}")
+        # Only show partial key for security (first 4 and last 4 chars)
+        st.caption(f"Key: {GROQ_API_KEY[:4]}...{GROQ_API_KEY[-4:]}")
     else:
         st.error("❌ API Key Missing")
         st.info("Set GROQ_API_KEY in .env file")

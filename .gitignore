@@ -50,8 +50,8 @@ desktop.ini
 # Streamlit
 .streamlit/
 
-# Task data (optional - uncomment if you don't want to track tasks.json)
-# tasks.json
+# Task data (contains user data - should not be in public repo)
+tasks.json
 
 # Docker
 *.dockerignore
